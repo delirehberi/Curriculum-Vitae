@@ -22,18 +22,18 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            make latexmk poppler-utils \
+            make latexmk poppler-utils lmodern \
             texlive-latex-base texlive-latex-recommended \
             texlive-latex-extra texlive-fonts-recommended
 
-      - name: Build and verify PDF (must be exactly two pages)
+      - name: Build and verify PDFs (each must be exactly two pages)
         run: make verify
 
-      - name: Upload PDF artifact
+      - name: Upload PDF artifacts
         uses: actions/upload-artifact@v4
         with:
           name: resume-pdf
-          path: build/resume.pdf
+          path: build/resume-*.pdf
           if-no-files-found: error
 
   release:
@@ -44,18 +44,20 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download PDF artifact
+      - name: Download PDF artifacts
         uses: actions/download-artifact@v4
         with:
           name: resume-pdf
           path: dist
 
-      - name: Create release with versioned PDF
+      - name: Create release with versioned PDFs
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
-          mv dist/resume.pdf "dist/resume-${TAG}.pdf"
-          gh release create "${TAG}" "dist/resume-${TAG}.pdf" \
+          for pdf in dist/resume-*.pdf; do
+            mv "${pdf}" "${pdf%.pdf}-${TAG}.pdf"
+          done
+          gh release create "${TAG}" dist/resume-*.pdf \
             --title "Resume ${TAG}" --generate-notes

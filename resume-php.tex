@@ -1,0 +1,51 @@
+%!TEX program = pdflatex
+%!TEX encoding = UTF-8 Unicode
+% Emre Yilmaz -- php resume (two A4 pages, single column).
+% Build: make pdf
+
+\input{common/preamble}
+\input{common/projects}
+
+\hypersetup{pdftitle={Emre Yilmaz -- Senior Backend Engineer | PHP and Symfony}}
+\newcommand{\headline}{Senior Backend Engineer | PHP \& Symfony}
+
+\begin{document}
+
+\input{common/header}
+
+%-------------------------------------------------------------------------------
+\section{Professional Summary}
+%-------------------------------------------------------------------------------
+Senior backend engineer with nearly 20 years of experience building and modernizing production systems,
+most of them in PHP. Has delivered Symfony and Sylius platforms, including 42 multilingual news subsites
+for T\"urkiye's public broadcaster, and maintained production PHP services and APIs. Takes projects for
+international teams and clients from requirements through deployment.
+
+%-------------------------------------------------------------------------------
+\section{Technical Expertise}
+%-------------------------------------------------------------------------------
+\begin{itemize}[leftmargin=0pt, label={}, itemsep=2pt]
+  \item \textbf{Backend \& APIs:} Symfony, Laravel, Sylius, vanilla PHP, Node.js, Express.js, Django, Flask, RESTful APIs.
+  \item \textbf{Languages:} PHP, JavaScript, TypeScript, Haskell, Python, Go, Nix, Bash.
+  \item \textbf{Data \& Infrastructure:} PostgreSQL, MySQL, MongoDB, Cloudflare Workers and D1, AWS (Kinesis, EC2),
+    Google Cloud, Docker, Nix, NixOps, Nginx, GitLab, Jenkins.
+  \item \textbf{Frontend:} React, Next.js, Vue.js, React Native, HTML5, CSS3, Sass, Shopify.
+  \item \textbf{AI \& Agents:} MCP servers, LLM tool calling, RAG, Cloudflare Vectorize, Workers AI, LLM evals.
+\end{itemize}
+
+\input{common/experience}
+
+%-------------------------------------------------------------------------------
+\section{Selected Projects}
+%-------------------------------------------------------------------------------
+\begin{itemize}
+  \projectBitig
+  \projectSitemapChecker
+  \projectNews
+  \projectUla
+  \projectNostr
+\end{itemize}
+
+\input{common/community}
+
+\end{document}
